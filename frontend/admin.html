@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Blood Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <div class="admin-layout">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="drop-sm"></div>
+        BloodConnect
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="active" onclick="showSection('dashboard')">
+          <span class="sidebar-icon"><i class="fas fa-chart-bar"></i></span> Dashboard
+        </a>
+        <a href="#donors" onclick="showSection('donors')">
+          <span class="sidebar-icon"><i class="fas fa-users"></i></span> Manage Donors
+        </a>
+        <a href="#requests" onclick="showSection('requests')">
+          <span class="sidebar-icon"><i class="fas fa-tint" style="color:#c0392b"></i></span> Blood Requests
+        </a>
+        <a href="#reports" onclick="showSection('reports')">
+          <span class="sidebar-icon"><i class="fas fa-chart-line"></i></span> Reports
+        </a>
+        <a href="#settings" onclick="showSection('settings')">
+          <span class="sidebar-icon"><i class="fas fa-cog"></i></span> Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html">
+          <span class="sidebar-icon"><i class="fas fa-home"></i></span> Back to Site
+        </a>
+        <a href="login.html" onclick="return confirm('Logout?')">
+          <span class="sidebar-icon"><i class="fas fa-sign-out-alt"></i></span> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <div class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()"><i
+              class="fas fa-bars"></i></button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="admin-user">
+          <span>Welcome, <strong>Admin</strong></span>
+          <div class="admin-avatar">A</div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="admin-content">
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <div id="section-dashboard">
+
+          <!-- Stat Cards -->
+          <div
+            style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:8px;">
+            <div class="stat-card">
+              <div class="stat-icon red"><i class="fas fa-users"></i></div>
+              <div class="stat-info">
+                <strong id="statTotalDonors">â</strong>
+                <span>Total Donors</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fas fa-tint" style="color:#c0392b"></i></div>
+              <div class="stat-info">
+                <strong id="statTotalRequests">â</strong>
+                <span>Blood Requests</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fas fa-check-circle" style="color:green"></i></div>
+              <div class="stat-info">
+                <strong id="statAvailable">â</strong>
+                <span>Available Donors</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow"><i class="fas fa-hourglass-half"></i></div>
+              <div class="stat-info">
+                <strong id="statPending">â</strong>
+                <span>Pending Requests</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Donors Preview -->
+          <div class="admin-section-title">Recent Donors</div>
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Latest Registered Donors</h3>
+              <button class="btn btn-outline btn-sm" onclick="showSection('donors')">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table id="dashDonorsTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Blood Group</th>
+                    <th>City</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashDonorsTbody">
+                  <tr>
+                    <td colspan="5" style="text-align:center;padding:24px;color:var(--gray-400);">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Requests Preview -->
+          <div class="admin-section-title">Recent Blood Requests</div>
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Latest Blood Requests</h3>
+              <button class="btn btn-outline btn-sm" onclick="showSection('requests')">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Blood Group</th>
+                    <th>Hospital</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRequestsTbody">
+                  <tr>
+                    <td colspan="5" style="text-align:center;padding:24px;color:var(--gray-400);">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== DONORS SECTION ===== -->
+        <div id="section-donors" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div class="admin-section-title" style="margin:0;">Donor Management</div>
+            <a href="register.html" class="btn btn-primary btn-sm" target="_blank">+ Add Donor</a>
+          </div>
+
+          <!-- Filter -->
+          <div
+            style="background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px 22px;margin-bottom:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;">
+            <div class="form-group" style="flex:1;min-width:140px;">
+              <label for="adminBloodFilter">Blood Group</label>
+              <select id="adminBloodFilter">
+                <option value="">All Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1;min-width:140px;">
+              <label for="adminCityFilter">City</label>
+              <input type="text" id="adminCityFilter" placeholder="Filter by city" />
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="filterAdminDonors()">Filter</button>
+            <button class="btn btn-outline btn-sm" onclick="clearFilters()">Clear</button>
+          </div>
+
+          <div id="donorSuccessAlert" class="alert alert-success" style="margin-bottom:14px;">
+            <span><i class="fas fa-check-circle" style="color:green"></i></span><span>Donor deleted successfully.</span>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>All Registered Donors</h3>
+              <span id="donorCountBadge" class="badge badge-red">0 donors</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Blood Group</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Last Donation</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDonorsTbody">
+                  <tr>
+                    <td colspan="9" style="text-align:center;padding:24px;color:var(--gray-400);">Loading donors...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== REQUESTS SECTION ===== -->
+        <div id="section-requests" style="display:none;">
+          <div class="admin-section-title" style="margin-top:0;">Blood Request Management</div>
+
+          <div id="reqSuccessAlert" class="alert alert-success" style="margin-bottom:14px;">
+            <span><i class="fas fa-check-circle" style="color:green"></i></span><span>Request status updated
+              successfully.</span>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>All Blood Requests</h3>
+              <span id="reqCountBadge" class="badge badge-blue">0 requests</span>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Hospital</th>
+                    <th>City</th>
+                    <th>Contact</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRequestsTbody">
+                  <tr>
+                    <td colspan="10" style="text-align:center;padding:24px;color:var(--gray-400);">Loading requests...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== REPORTS SECTION ===== -->
+        <div id="section-reports" style="display:none;">
+          <div class="admin-section-title" style="margin-top:0;">Reports &amp; Analytics</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-chart-bar"></i></div>
+              <h3>Donor Activity Report</h3>
+              <p>View monthly donor registration trends and active donor statistics.</p><button
+                class="btn btn-outline btn-sm" style="margin-top:12px;">Generate Report</button>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-tint" style="color:#c0392b"></i></div>
+              <h3>Blood Request Summary</h3>
+              <p>Track blood request fulfillment rates by blood group and city.</p><button
+                class="btn btn-outline btn-sm" style="margin-top:12px;">Generate Report</button>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <h3>City-wise Distribution</h3>
+              <p>Analyze donor and request distribution across different cities.</p><button
+                class="btn btn-outline btn-sm" style="margin-top:12px;">Generate Report</button>
+            </div>
+            <div class="card">
+              <div class="card-icon"><i class="fas fa-calendar"></i></div>
+              <h3>Monthly Statistics</h3>
+              <p>Month-over-month comparison of donations and fulfillment rates.</p><button
+                class="btn btn-outline btn-sm" style="margin-top:12px;">Generate Report</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SETTINGS SECTION ===== -->
+        <div id="section-settings" style="display:none;">
+          <div class="admin-section-title" style="margin-top:0;">System Settings</div>
+          <div class="form-card" style="max-width:500px;margin:0;">
+            <h2>Admin Settings</h2>
+            <p class="form-subtitle">Manage system configuration and preferences.</p>
+            <div class="form-grid">
+              <div class="form-group full"><label>Organization Name</label><input type="text" value="Blood Connect" />
+              </div>
+              <div class="form-group full"><label>Contact Email</label><input type="email"
+                  value="help@bloodconnect.org" /></div>
+              <div class="form-group full"><label>Emergency Phone</label><input type="tel" value="1-800-123-4567" />
+              </div>
+              <div class="form-group full"><label>Change Admin Password</label><input type="password"
+                  placeholder="New password" /></div>
+              <div class="form-group full"><label>Confirm Password</label><input type="password"
+                  placeholder="Confirm new password" /></div>
+            </div>
+            <button class="btn btn-primary" style="margin-top:18px;">Save Settings</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const sampleDonors = [
+      { id: 1, name: "Arun Kumar", age: 28, gender: "Male", bloodGroup: "O+", phone: "9876543210", city: "Chennai", lastDonationDate: "2024-12-01", available: true },
+      { id: 2, name: "Priya Sharma", age: 25, gender: "Female", bloodGroup: "A+", phone: "9123456789", city: "Mumbai", lastDonationDate: "2025-01-15", available: true },
+      { id: 3, name: "Ravi Singh", age: 32, gender: "Male", bloodGroup: "B+", phone: "9988776655", city: "Delhi", lastDonationDate: "2024-11-20", available: false },
+      { id: 4, name: "Meena Patel", age: 30, gender: "Female", bloodGroup: "AB+", phone: "8877665544", city: "Ahmedabad", lastDonationDate: "2025-02-10", available: true },
+      { id: 5, name: "Suresh Reddy", age: 27, gender: "Male", bloodGroup: "O-", phone: "7766554433", city: "Hyderabad", lastDonationDate: null, available: true },
+    ];
+
+    const sampleRequests = [
+      { id: 1, patientName: "Kiran Das", bloodGroup: "O+", units: 2, hospital: "Apollo Hospital", city: "Chennai", contactNumber: "9876500001", requestDate: "2026-03-20", status: "pending" },
+      { id: 2, patientName: "Lakshmi Rao", bloodGroup: "A+", units: 1, hospital: "Fortis Hospital", city: "Mumbai", contactNumber: "9876500002", requestDate: "2026-03-18", status: "fulfilled" },
+      { id: 3, patientName: "Mohan Verma", bloodGroup: "B-", units: 3, hospital: "AIIMS", city: "Delhi", contactNumber: "9876500003", requestDate: "2026-03-21", status: "pending" },
+    ];
+
+    let allDonors = [];
+    let allRequests = [];
+
+    function showSection(name) {
+      ['dashboard', 'donors', 'requests', 'reports', 'settings'].forEach(s => {
+        document.getElementById('section-' + s).style.display = s === name ? '' : 'none';
+      });
+      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.sidebar-nav a[href="#${name}"]`);
+      if (link) link.classList.add('active');
+      const titles = { dashboard: 'Dashboard', donors: 'Manage Donors', requests: 'Blood Requests', reports: 'Reports', settings: 'Settings' };
+      document.getElementById('pageTitle').textContent = titles[name] || name;
+      if (window.innerWidth <= 768) closeSidebar();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('open');
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+
+    function getStatusBadge(status) {
+      const map = { pending: 'badge-yellow', fulfilled: 'badge-green', cancelled: 'badge-red', processing: 'badge-blue' };
+      return `<span class="badge ${map[status] || 'badge-gray'}">${status}</span>`;
+    }
+
+    async function loadData() {
+      // Load donors
+      try {
+        const r = await fetch('/api/donors');
+        allDonors = r.ok ? await r.json() : sampleDonors;
+      } catch { allDonors = sampleDonors; }
+
+      // Load requests
+      try {
+        const r = await fetch('/api/blood-requests');
+        allRequests = r.ok ? await r.json() : sampleRequests;
+      } catch { allRequests = sampleRequests; }
+
+      // Load stats
+      try {
+        const r = await fetch('/api/admin/stats');
+        if (r.ok) {
+          const s = await r.json();
+          document.getElementById('statTotalDonors').textContent = s.totalDonors;
+          document.getElementById('statTotalRequests').textContent = s.totalRequests;
+          document.getElementById('statAvailable').textContent = s.availableDonors;
+        } else { throw 0; }
+      } catch {
+        document.getElementById('statTotalDonors').textContent = allDonors.length;
+        document.getElementById('statTotalRequests').textContent = allRequests.length;
+        document.getElementById('statAvailable').textContent = allDonors.filter(d => d.available).length;
+      }
+
+      document.getElementById('statPending').textContent = allRequests.filter(r => r.status === 'pending').length;
+
+      renderDashDonors();
+      renderDashRequests();
+      renderAdminDonors(allDonors);
+      renderAdminRequests(allRequests);
+    }
+
+    function renderDashDonors() {
+      const slice = allDonors.slice(0, 5);
+      document.getElementById('dashDonorsTbody').innerHTML = slice.length ? slice.map((d, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${d.name}</strong></td>
+      <td><span class="badge badge-red">${d.bloodGroup}</span></td>
+      <td>${d.city}</td>
+      <td>${d.available ? '<span class="badge badge-green">Available</span>' : '<span class="badge badge-yellow">Unavailable</span>'}</td>
+    </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gray-400);">No donors yet</td></tr>';
+    }
+
+    function renderDashRequests() {
+      const slice = allRequests.slice(0, 5);
+      document.getElementById('dashRequestsTbody').innerHTML = slice.length ? slice.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${r.patientName}</strong></td>
+      <td><span class="badge badge-red">${r.bloodGroup}</span></td>
+      <td>${r.hospital}</td>
+      <td>${getStatusBadge(r.status)}</td>
+    </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--gray-400);">No requests yet</td></tr>';
+    }
+
+    function renderAdminDonors(donors) {
+      document.getElementById('donorCountBadge').textContent = `${donors.length} donors`;
+      document.getElementById('adminDonorsTbody').innerHTML = donors.length ? donors.map((d, i) => `
+    <tr id="donor-row-${d.id}">
+      <td>${i + 1}</td>
+      <td><strong>${d.name}</strong></td>
+      <td>${d.age}</td>
+      <td><span class="badge badge-red">${d.bloodGroup}</span></td>
+      <td>${d.phone}</td>
+      <td>${d.city}</td>
+      <td>${d.lastDonationDate || '<em style="color:var(--gray-400)">â</em>'}</td>
+      <td>${d.available ? '<span class="badge badge-green">Available</span>' : '<span class="badge badge-yellow">Unavailable</span>'}</td>
+      <td>
+        <button class="btn btn-danger" onclick="deleteDonor(${d.id})"><i class="fas fa-trash"></i> Delete</button>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--gray-400);">No donors found</td></tr>';
+    }
+
+    function renderAdminRequests(requests) {
+      document.getElementById('reqCountBadge').textContent = `${requests.length} requests`;
+      document.getElementById('adminRequestsTbody').innerHTML = requests.length ? requests.map((r, i) => `
+    <tr id="req-row-${r.id}">
+      <td>${i + 1}</td>
+      <td><strong>${r.patientName}</strong></td>
+      <td><span class="badge badge-red">${r.bloodGroup}</span></td>
+      <td>${r.units} unit${r.units > 1 ? 's' : ''}</td>
+      <td>${r.hospital}</td>
+      <td>${r.city}</td>
+      <td>${r.contactNumber}</td>
+      <td>${r.requestDate}</td>
+      <td id="req-status-${r.id}">${getStatusBadge(r.status)}</td>
+      <td>
+        <select class="status-select" onchange="updateReqStatus(${r.id}, this.value)">
+          <option value="pending" ${r.status === 'pending' ? 'selected' : ''}>Pending</option>
+          <option value="processing" ${r.status === 'processing' ? 'selected' : ''}>Processing</option>
+          <option value="fulfilled" ${r.status === 'fulfilled' ? 'selected' : ''}>Fulfilled</option>
+          <option value="cancelled" ${r.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+        </select>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--gray-400);">No blood requests found</td></tr>';
+    }
+
+    function filterAdminDonors() {
+      const blood = document.getElementById('adminBloodFilter').value;
+      const city = document.getElementById('adminCityFilter').value.trim().toLowerCase();
+      const filtered = allDonors.filter(d => {
+        if (blood && d.bloodGroup !== blood) return false;
+        if (city && !d.city.toLowerCase().includes(city)) return false;
+        return true;
+      });
+      renderAdminDonors(filtered);
+    }
+
+    function clearFilters() {
+      document.getElementById('adminBloodFilter').value = '';
+      document.getElementById('adminCityFilter').value = '';
+      renderAdminDonors(allDonors);
+    }
+
+    async function deleteDonor(id) {
+      if (!confirm('Are you sure you want to delete this donor? This cannot be undone.')) return;
+      try {
+        await fetch(`/api/donors/${id}`, { method: 'DELETE' });
+      } catch { }
+      allDonors = allDonors.filter(d => d.id !== id);
+      renderAdminDonors(allDonors);
+      renderDashDonors();
+      document.getElementById('statTotalDonors').textContent = allDonors.length;
+      const alert = document.getElementById('donorSuccessAlert');
+      alert.classList.add('show');
+      setTimeout(() => alert.classList.remove('show'), 3000);
+    }
+
+    async function updateReqStatus(id, status) {
+      try {
+        await fetch(`/api/blood-requests/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status }),
+        });
+      } catch { }
+      const req = allRequests.find(r => r.id === id);
+      if (req) { req.status = status; }
+      const cell = document.getElementById(`req-status-${id}`);
+      if (cell) cell.innerHTML = getStatusBadge(status);
+      document.getElementById('statPending').textContent = allRequests.filter(r => r.status === 'pending').length;
+      const alert = document.getElementById('reqSuccessAlert');
+      alert.classList.add('show');
+      setTimeout(() => alert.classList.remove('show'), 3000);
+    }
+
+    // Handle hash-based navigation
+    function handleHash() {
+      const hash = window.location.hash.replace('#', '') || 'dashboard';
+      const valid = ['dashboard', 'donors', 'requests', 'reports', 'settings'];
+      if (valid.includes(hash)) showSection(hash);
+    }
+
+    window.addEventListener('hashchange', handleHash);
+    handleHash();
+    loadData();
+  </script>
+</body>
+
+</html>

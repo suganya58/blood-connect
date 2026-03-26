@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Connect - Save Lives by Donating Blood</title>
+  <meta name="description" content="Blood Connect helps you find blood donors and submit blood requests quickly. Register as a donor today and save lives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+ 
+  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="drop-icon"></div>
+      Blood<span style="color:#e74c3c">Connect</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="search.html">Find Donors</a></li>
+      <li><a href="register.html">Register</a></li>
+      <li><a href="contact.html">About &amp; Contact</a></li>
+      <li><a href="login.html" class="btn-nav">Admin Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="search.html"><i class="fas fa-search"></i> Find Donors</a></li>
+      <li><a href="register.html"><i class="fas fa-edit"></i> Register as Donor</a></li>
+      <li><a href="contact.html"><i class="fas fa-phone"></i> About &amp; Contact</a></li>
+      <li><a href="login.html"><i class="fas fa-lock"></i> Admin Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fas fa-heart" style="color:#e74c3c"></i> Join 10,000+ Donors Worldwide</div>
+      <h1>Save Lives by Donating Blood</h1>
+      <p>Every drop counts. Connect with people in need and become a lifesaver in your community. Register as a donor or find blood in minutes.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-white btn-lg"><i class="fas fa-tint" style="color:#c0392b"></i> Register as Donor</a>
+        <a href="search.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.6);color:white;"><i class="fas fa-search"></i> Search Donors</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="big-num"><i class="fas fa-tint" style="color:#c0392b"></i></div>
+        <div class="big-num" style="font-size:2.5rem;margin-top:8px;">10,847</div>
+        <p>Registered Donors</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>4,200</strong><span>Lives Saved</span></div>
+          <div class="hero-stat"><strong>98%</strong><span>Success Rate</span></div>
+          <div class="hero-stat"><strong>8</strong><span>Blood Groups</span></div>
+          <div class="hero-stat"><strong>24/7</strong><span>Available</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACTIONS -->
+<section class="section" style="background:var(--white);padding:40px 24px;">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+      <a href="register.html" class="card" style="text-align:center;text-decoration:none;border-color:var(--red-mid);">
+        <div class="card-icon" style="margin:0 auto 14px;font-size:2rem;"><i class="fas fa-edit"></i></div>
+        <h3>Register as Donor</h3>
+        <p>Join our network and be ready to save a life when someone needs you most.</p>
+      </a>
+      <a href="search.html" class="card" style="text-align:center;text-decoration:none;">
+        <div class="card-icon" style="margin:0 auto 14px;font-size:2rem;"><i class="fas fa-search"></i></div>
+        <h3>Find a Donor</h3>
+        <p>Search by blood group and city to find compatible donors near you quickly.</p>
+      </a>
+      <a href="contact.html" class="card" style="text-align:center;text-decoration:none;">
+        <div class="card-icon" style="margin:0 auto 14px;font-size:2rem;"><i class="fas fa-stethoscope"></i></div>
+        <h3>Request Blood</h3>
+        <p>Submit an urgent blood request and get connected with available donors instantly.</p>
+      </a>
+      <a href="contact.html" class="card" style="text-align:center;text-decoration:none;">
+        <div class="card-icon" style="margin:0 auto 14px;font-size:2rem;"><i class="fas fa-phone"></i></div>
+        <h3>Contact Us</h3>
+        <p>Have questions? Our team is available 24/7 to help you in any emergency.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INFO SECTION -->
+<section class="section info-section">
+  <div class="section-inner">
+    <div class="info-grid">
+      <div class="info-img-placeholder">
+        <i class="fas fa-tint" style="color:#c0392b"></i>
+      </div>
+      <div class="info-content">
+        <div class="section-tag">Why Donate?</div>
+        <h2>Every 2 Seconds, Someone Needs Blood</h2>
+        <p>
+          Blood cannot be manufactured — it can only come from generous donors.
+          A single donation can save up to 3 lives, and just 1 hour of your time
+          can make an immeasurable difference.
+        </p>
+        <ul class="info-points">
+  <li><i class="fas fa-check-circle"></i> One donation can save up to 3 lives</li>
+  <li><i class="fas fa-check-circle"></i> Blood has a shelf life — donations are always needed</li>
+  <li><i class="fas fa-check-circle"></i> You replenish your blood within 24-48 hours</li>
+  <li><i class="fas fa-check-circle"></i> Safe, simple, and takes less than 1 hour</li>
+  <li><i class="fas fa-check-circle"></i> Free health screening included</li>
+</ul>
+        <a href="register.html" class="btn btn-primary">Become a Donor Today</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOOD GROUPS SECTION -->
+<section class="section" style="background:var(--red-pale);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Blood Groups</div>
+      <h2>Know Your Blood Type</h2>
+      <p>Understanding blood type compatibility is crucial for successful transfusions.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;">
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">A+</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Most Common</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">A-</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Rare</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">B+</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Common</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">B-</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Rare</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">O+</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Universal</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">O-</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Universal Donor</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">AB+</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Universal Recipient</div>
+      </div>
+      <div class="blood-group-tile" style="background:var(--white);border-radius:12px;padding:20px;text-align:center;border:1px solid var(--gray-200);">
+        <div style="font-size:1.8rem;font-weight:900;color:var(--red);">AB-</div>
+        <div style="font-size:0.78rem;color:var(--gray-600);margin-top:4px;">Rarest</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">How It Works</div>
+      <h2>Simple Steps to Save a Life</h2>
+      <p>Getting connected with donors or recipients is quick and straightforward.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon" style="font-size:1.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#c0392b;color:#fff;border-radius:50%;font-weight:800;font-size:1rem;">1</span></div>
+        <h3>Register</h3>
+        <p>Create your donor profile with your blood group, location, and availability status.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="font-size:1.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#c0392b;color:#fff;border-radius:50%;font-weight:800;font-size:1rem;">2</span></div>
+        <h3>Get Matched</h3>
+        <p>Our system connects recipients with compatible donors in the same city instantly.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="font-size:1.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#c0392b;color:#fff;border-radius:50%;font-weight:800;font-size:1rem;">3</span></div>
+        <h3>Donate &amp; Save</h3>
+        <p>Visit the hospital or blood bank and make your life-saving donation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="font-size:1.8rem;"><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:#c0392b;color:#fff;border-radius:50%;font-weight:800;font-size:1rem;">4</span></div>
+        <h3>Track Impact</h3>
+        <p>See how many lives your donation has impacted through your donor dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="background:linear-gradient(135deg,var(--red-dark),var(--red-light));color:white;padding:64px 24px;text-align:center;">
+  <div style="max-width:600px;margin:0 auto;">
+    <div style="font-size:2.5rem;margin-bottom:12px;"><i class="fas fa-tint" style="color:#c0392b"></i></div>
+    <h2 style="font-size:2rem;font-weight:900;margin-bottom:12px;letter-spacing:-0.5px;">Ready to Make a Difference?</h2>
+    <p style="opacity:0.9;margin-bottom:28px;font-size:1.05rem;">Join thousands of donors who are already saving lives. Registration takes less than 5 minutes.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="register.html" class="btn btn-white btn-lg">Register as Donor</a>
+      <a href="contact.html" class="btn btn-lg" style="border:2px solid rgba(255,255,255,0.5);color:white;background:transparent;">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:14px;"><div class="drop-icon"></div>Blood<span style="color:#e74c3c">Connect</span></div>
+      <p>Connecting blood donors with those in need. Every drop saves a life. Join our community and make a difference today.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fas fa-play"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register as Donor</a></li>
+        <li><a href="search.html">Find Donors</a></li>
+        <li><a href="contact.html">Request Blood</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="contact.html">About Us</a></li>
+        <li><a href="#">Eligibility</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+18001234567"><i class="fas fa-phone"></i> 1-800-123-4567</a></li>
+        <li><a href="mailto:help@bloodconnect.org"><i class="fas fa-envelope"></i> help@bloodconnect.org</a></li>
+        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Emergency Hotline</a></li>
+        <li><a href="#"><i class="fas fa-clock"></i> 24/7 Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 BloodConnect. All rights reserved.</span>
+    <span>Made with <i class="fas fa-heart" style="color:#e74c3c"></i> to save lives</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
